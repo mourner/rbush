@@ -272,6 +272,22 @@ test('#insert adds an item to an existing tree correctly', () => {
 
 });
 
+test('#insert chooses the smallest subtree when enlargement is tied', () => {
+    const children = [
+        [[100, 0, 100, 0], [101, 1, 101, 1]],
+        [[1, 0, 1, 0], [11, 10, 11, 10]],
+        [[2, 0, 2, 0], [12, 5, 12, 5]]
+    ].map(points => new RBush(4).load(points.map(arrToBBox)).toJSON());
+    const tree = new RBush(4).fromJSON({
+        ...arrToBBox([1, 0, 101, 10]), children, height: 2, leaf: false
+    });
+    const item = arrToBBox([0, 0, 0, 0]);
+
+    // The children need 100, 10 and 10 more area respectively.
+    tree.insert(item);
+    assert.equal(children[2].children.includes(item), true);
+});
+
 test('#insert does nothing if given undefined', () => {
     assert.deepEqual(
         new RBush().load(data),

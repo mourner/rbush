@@ -248,7 +248,7 @@ export default class RBush {
                 // choose entry with the least area enlargement
                 if (enlargement < minEnlargement) {
                     minEnlargement = enlargement;
-                    minArea = area < minArea ? area : minArea;
+                    minArea = area;
                     targetNode = child;
 
                 } else if (enlargement === minEnlargement) {
