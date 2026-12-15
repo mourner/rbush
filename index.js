@@ -170,8 +170,14 @@ export default class RBush {
     _all(node, result) {
         const nodesToSearch = [];
         while (node) {
-            if (node.leaf) result.push(...node.children);
-            else nodesToSearch.push(...node.children);
+            const target = node.leaf ? result : nodesToSearch;
+            const children = node.children;
+            // Avoid the engine's argument limit on unusually wide nodes.
+            if (children.length < 16384) {
+                target.push(...children);
+            } else {
+                for (let i = 0; i < children.length; i++) target.push(children[i]);
+            }
 
             node = nodesToSearch.pop();
         }

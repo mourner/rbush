@@ -233,6 +233,12 @@ test('#collides returns false if nothing found', () => {
     assert.deepEqual(result, false);
 });
 
+test('#all handles more items in a leaf than can fit in a function call', () => {
+    const items = new Array(200000).fill(arrToBBox([0, 0, 1, 1]));
+    const tree = new RBush(items.length).load(items);
+    assert.equal(tree.all().length, items.length);
+});
+
 test('#all returns all points in the tree', () => {
 
     const tree = new RBush(4).load(data);
