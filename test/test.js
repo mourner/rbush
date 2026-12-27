@@ -272,6 +272,28 @@ test('#insert adds an item to an existing tree correctly', () => {
 
 });
 
+test('zero is a valid index into an external array of boxes', () => {
+    const boxes = someData(5);
+    class IndexTree extends RBush {
+        toBBox(i) { return boxes[i]; }
+        compareMinX(a, b) { return boxes[a].minX - boxes[b].minX; }
+        compareMinY(a, b) { return boxes[a].minY - boxes[b].minY; }
+    }
+
+    const tree = new IndexTree(4);
+    tree.insert(0);
+    assert.deepEqual(tree.search(boxes[0]), [0]);
+
+    tree.clear().load([0]);
+    assert.deepEqual(tree.all(), [0]);
+
+    tree.clear().load([0, 1, 2, 3, 4]);
+    assert.deepEqual(tree.search(boxes[0]), [0]);
+    tree.remove(0);
+    assert.equal(tree.collides(boxes[0]), false);
+    sortedEqual(tree.all(), [1, 2, 3, 4], (a, b) => a - b);
+});
+
 test('#insert does nothing if given undefined', () => {
     assert.deepEqual(
         new RBush().load(data),
