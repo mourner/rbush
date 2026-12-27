@@ -97,7 +97,7 @@ export default class RBush {
     }
 
     insert(item) {
-        if (item) this._insert(item, this.data.height - 1);
+        if (item !== undefined && item !== null) this._insert(item, this.data.height - 1);
         return this;
     }
 
@@ -107,7 +107,7 @@ export default class RBush {
     }
 
     remove(item, equalsFn) {
-        if (!item) return this;
+        if (item === undefined || item === null) return this;
 
         let node = this.data;
         const bbox = this.toBBox(item);
