@@ -334,8 +334,7 @@ export default class RBush {
             if (overlap < minOverlap) {
                 minOverlap = overlap;
                 index = i;
-
-                minArea = area < minArea ? area : minArea;
+                minArea = area;
 
             } else if (overlap === minOverlap) {
                 // otherwise choose distribution with minimum area

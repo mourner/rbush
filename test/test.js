@@ -351,3 +351,17 @@ test('should have chainable API', () => {
             .remove(data[0]);
     });
 });
+
+test('#insert minimizes total area among splits with the least overlap', () => {
+    const tree = new RBush(7);
+    const items = [
+        [6,1,13,3], [11,2,12,9], [6,3,9,4], [2,4,8,6],
+        [6,6,12,10], [2,7,4,17], [9,8,11,16], [4,11,14,21]
+    ].map(arrToBBox);
+    for (const item of items) tree.insert(item);
+
+    // In minY order the (overlap, area sum) pairs are (35,260), (33,268), (33,267).
+    const [left, right] = tree.toJSON().children;
+    assert.deepEqual(left.children, items.slice(0, 5));
+    assert.deepEqual(right.children, items.slice(5));
+});
