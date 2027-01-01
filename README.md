@@ -159,6 +159,16 @@ const allItems = tree.all();
 
 Returns all items of the tree.
 
+### Intersections between two indexes
+
+    for (const [parcel, floodZone] of parcels.searchPairs(floodZones)) {
+        // Their bounding boxes touch or overlap.
+    }
+
+The iterator yields pairs of original items, using each tree's own bounding box
+format. Order is unspecified. Passing the same tree includes self-pairs and both
+directions of each match. Do not modify either index during iteration.
+
 ### Collisions
 
 ```js
