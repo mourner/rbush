@@ -38,6 +38,29 @@ export default class RBush {
         return result;
     }
 
+    *searchPairs(other) {
+        // Descend the taller tree first so each branch can prune a whole subtree.
+        const stack = [[this.data, other.data]];
+        while (stack.length) {
+            const [a, b] = stack.pop();
+            if (!intersects(a, b)) continue;
+
+            if (a.leaf && b.leaf) {
+                for (const left of a.children) {
+                    const box = this.toBBox(left);
+                    if (!intersects(box, b)) continue;
+                    for (const right of b.children) {
+                        if (intersects(box, other.toBBox(right))) yield [left, right];
+                    }
+                }
+            } else if (a.height >= b.height) {
+                for (const child of a.children) stack.push([child, b]);
+            } else {
+                for (const child of b.children) stack.push([a, child]);
+            }
+        }
+    }
+
     collides(bbox) {
         let node = this.data;
 

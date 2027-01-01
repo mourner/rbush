@@ -351,3 +351,21 @@ test('should have chainable API', () => {
             .remove(data[0]);
     });
 });
+
+test('searchPairs matches individual searches across different tree heights and formats', () => {
+    class Points extends RBush {
+        toBBox([x, y]) { return {minX: x, minY: y, maxX: x, maxY: y}; }
+    }
+    const boxes = new RBush(4);
+    const points = new Points();
+    points.insert([1, 1]).insert([3, 3]).insert([100, 100]);
+    assert.deepEqual([...boxes.searchPairs(points)], []);
+    for (let i = 0; i < 200; i++) {
+        boxes.insert({id: i, minX: i, minY: i, maxX: i + 1, maxY: i + 1});
+    }
+    const key = (box, point) => [box.id, ...point];
+    const expected = points.all().flatMap(p => boxes.search(points.toBBox(p)).map(b => key(b, p))).sort();
+    assert.deepEqual([...boxes.searchPairs(points)].map(([b, p]) => key(b, p)).sort(), expected);
+    assert.deepEqual([...points.searchPairs(boxes)].map(([p, b]) => key(b, p)).sort(), expected);
+    assert.equal([...points.searchPairs(points)].length, 3);
+});
